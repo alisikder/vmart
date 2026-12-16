@@ -21,8 +21,13 @@ class VMartApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => AuthProvider()..restoreSession(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => CartProvider()..loadCart(),
+        ChangeNotifierProxyProvider<AuthProvider, CartProvider>(
+          create: (_) => CartProvider(),
+          update: (_, auth, cart) {
+            final provider = cart ?? CartProvider();
+            provider.syncWithUser(auth.currentUser?.id);
+            return provider;
+          },
         ),
         ChangeNotifierProvider(
           create: (_) => WishlistProvider()..loadWishlist(),

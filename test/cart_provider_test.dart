@@ -10,8 +10,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  const variantA = ProductVariant(id: 'v_100g', label: '100g', price: 680, stock: 5);
-  const variantB = ProductVariant(id: 'v_200g', label: '200g', price: 1290, stock: 3);
+  const variantA =
+      ProductVariant(id: 'v_100g', label: '100g', price: 680, stock: 5);
+  const variantB =
+      ProductVariant(id: 'v_200g', label: '200g', price: 1290, stock: 3);
 
   const product = Product(
     id: 'prod_1',
@@ -49,5 +51,41 @@ void main() {
     expect(cart.isEmpty, isTrue);
     expect(cart.deliveryFee, 0.0);
     expect(cart.grandTotal, 0.0);
+  });
+
+  test('User cart disappears on logout and reappears on login', () async {
+    final cart = CartProvider();
+    await cart.syncWithUser('cust_demo_001');
+
+    cart.addToCart(product, variant: variantA, quantity: 2);
+    await Future<void>.delayed(Duration.zero);
+    expect(cart.totalItemCount, 2);
+
+    // Logout -> switches to guest cart (empty)
+    await cart.syncWithUser(null);
+    expect(cart.isEmpty, isTrue);
+    expect(cart.totalItemCount, 0);
+
+    // Log back in -> user's saved cart items reappear
+    await cart.syncWithUser('cust_demo_001');
+    expect(cart.items.length, 1);
+    expect(cart.totalItemCount, 2);
+    expect(cart.items.first.selectedVariant?.id, variantA.id);
+  });
+
+  test('Guest cart items are preserved and merged when logging in', () async {
+    final cart = CartProvider();
+    await cart.syncWithUser(null);
+
+    cart.addToCart(product, variant: variantB, quantity: 1);
+    expect(cart.totalItemCount, 1);
+
+    await cart.syncWithUser('cust_demo_001');
+    expect(cart.items.length, 1);
+    expect(cart.items.first.selectedVariant?.id, variantB.id);
+
+    // Logging out clears the active cart since guest items were moved to user
+    await cart.syncWithUser(null);
+    expect(cart.isEmpty, isTrue);
   });
 }
