@@ -1,0 +1,214 @@
+[
+  {
+    "id": "prod_choc_01",
+    "name": "Lindt Excellence 70% Cocoa Dark Chocolate",
+    "brand": "Lindt",
+    "category": "Chocolates",
+    "originCountry": "Switzerland",
+    "price": 680.0,
+    "stock": 25,
+    "description": "Smooth, full-bodied Swiss dark chocolate crafted with finely roasted cocoa beans for an intense, balanced finish.",
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600",
+    "expiryNote": "Best before: 12 months from pack date",
+    "isAuthenticityVerified": true,
+    "isFeatured": true,
+    "variants": [
+      { "id": "var_choc_01_100g", "label": "100g Bar", "price": 680.0, "stock": 18 },
+      { "id": "var_choc_01_200g", "label": "200g Twin Pack", "price": 1290.0, "stock": 7 }
+    ]
+  },
+  {
+    "id": "prod_choc_02",
+    "name": "Ferrero Rocher Hazelnut Praline Gift Box",
+    "brand": "Ferrero",
+    "category": "Chocolates",
+    "originCountry": "Italy",
+    "price": 1450.0,
+    "stock": 14,
+    "description": "Whole roasted hazelnut encased in creamy chocolate filling, crisp wafer shell, and milk chocolate with chopped hazelnuts.",
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?w=600",
+    "expiryNote": "Best before: 9 months from pack date",
+    "isAuthenticityVerified": true,
+    "isFeatured": true,
+    "variants": [
+      { "id": "var_choc_02_16pc", "label": "16 Pieces (200g)", "price": 1450.0, "stock": 10 },
+      { "id": "var_choc_02_24pc", "label": "24 Pieces (300g)", "price": 2150.0, "stock": 4 }
+    ]
+  },
+  {
+    "id": "prod_choc_03",
+    "name": "Guylian Belgian Sea Shells Pralines",
+    "brand": "Guylian",
+    "category": "Chocolates",
+    "originCountry": "Belgium",
+    "price": 1650.0,
+    "stock": 12,
+    "description": "Marbled Belgian white and milk chocolate sea shells filled with signature roasted hazelnut praline.",
+    "imageUrl": "https://images.unsplash.com/photo-1511381939415-e44015466834?w=600",
+    "expiryNote": "Best before: 10 months from pack date",
+    "isAuthenticityVerified": false,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_choc_03_250g", "label": "250g Box", "price": 1650.0, "stock": 12 }
+    ]
+  },
+  {
+    "id": "prod_choc_04",
+    "name": "Toblerone Milk Chocolate with Honey & Almond Nougat",
+    "brand": "Toblerone",
+    "category": "Chocolates",
+    "originCountry": "Switzerland",
+    "price": 520.0,
+    "stock": 0,
+    "description": "Iconic triangular Swiss milk chocolate blended with honey and almond nougat.",
+    "imageUrl": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600",
+    "expiryNote": "Best before: 14 months from pack date",
+    "isAuthenticityVerified": true,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_choc_04_100g", "label": "100g Bar", "price": 520.0, "stock": 0 },
+      { "id": "var_choc_04_360g", "label": "360g Jumbo", "price": 1580.0, "stock": 0 }
+    ]
+  },
+  {
+    "id": "prod_skin_01",
+    "name": "COSRX Advanced Snail 96 Mucin Power Essence",
+    "brand": "COSRX",
+    "category": "Skincare",
+    "originCountry": "South Korea",
+    "price": 1850.0,
+    "stock": 20,
+    "description": "Lightweight hydrating essence formulated with 96.3% snail secretion filtrate to soothe, repair, and plump dry skin.",
+    "imageUrl": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600",
+    "expiryNote": "PAO: 12M after opening",
+    "isAuthenticityVerified": true,
+    "isFeatured": true,
+    "variants": [
+      { "id": "var_skin_01_100ml", "label": "100ml Bottle", "price": 1850.0, "stock": 20 }
+    ]
+  },
+  {
+    "id": "prod_skin_02",
+    "name": "La Roche-Posay Anthelios Invisible Fluid SPF 50+",
+    "brand": "La Roche-Posay",
+    "category": "Skincare",
+    "originCountry": "France",
+    "price": 2450.0,
+    "stock": 15,
+    "description": "Ultra-lightweight broad-spectrum UVA/UVB sunscreen with no white cast, suitable for sensitive skin.",
+    "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600",
+    "expiryNote": "PAO: 12M after opening",
+    "isAuthenticityVerified": true,
+    "isFeatured": true,
+    "variants": [
+      { "id": "var_skin_02_50ml", "label": "50ml Bottle", "price": 2450.0, "stock": 15 }
+    ]
+  },
+  {
+    "id": "prod_skin_03",
+    "name": "The Ordinary Niacinamide 10% + Zinc 1%",
+    "brand": "The Ordinary",
+    "category": "Skincare",
+    "originCountry": "Canada",
+    "price": 1180.0,
+    "stock": 30,
+    "description": "High-strength vitamin and mineral blemish formula to visibly regulate sebum and refine pores.",
+    "imageUrl": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600",
+    "expiryNote": "PAO: 12M after opening",
+    "isAuthenticityVerified": true,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_skin_03_30ml", "label": "30ml Dropper", "price": 1180.0, "stock": 22 },
+      { "id": "var_skin_03_60ml", "label": "60ml Supersize", "price": 1980.0, "stock": 8 }
+    ]
+  },
+  {
+    "id": "prod_skin_04",
+    "name": "Hada Labo Gokujyun Hyaluronic Acid Lotion",
+    "brand": "Hada Labo",
+    "category": "Skincare",
+    "originCountry": "Japan",
+    "price": 1550.0,
+    "stock": 11,
+    "description": "Japanese moisturizing toner enriched with multiple types of hyaluronic acid for deep, non-sticky hydration.",
+    "imageUrl": "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=600",
+    "expiryNote": "Best before: 24 months unopened",
+    "isAuthenticityVerified": false,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_skin_04_170ml", "label": "170ml Moist", "price": 1550.0, "stock": 11 }
+    ]
+  },
+  {
+    "id": "prod_cosm_01",
+    "name": "Maybelline Lash Sensational Sky High Mascara",
+    "brand": "Maybelline",
+    "category": "Cosmetics",
+    "originCountry": "USA",
+    "price": 1350.0,
+    "stock": 18,
+    "description": "Lengthening and volumizing mascara infused with bamboo extract and fibers for full, feathery lashes.",
+    "imageUrl": "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?w=600",
+    "expiryNote": "PAO: 6M after opening",
+    "isAuthenticityVerified": true,
+    "isFeatured": true,
+    "variants": [
+      { "id": "var_cosm_01_black", "label": "Very Black", "price": 1350.0, "stock": 12 },
+      { "id": "var_cosm_01_waterproof", "label": "Cosmic Black Waterproof", "price": 1450.0, "stock": 6 }
+    ]
+  },
+  {
+    "id": "prod_cosm_02",
+    "name": "MAC Matte Lipstick",
+    "brand": "MAC Cosmetics",
+    "category": "Cosmetics",
+    "originCountry": "Canada",
+    "price": 2650.0,
+    "stock": 9,
+    "description": "Creamy rich lipstick formula with high color payoff in a classic, no-shine matte finish.",
+    "imageUrl": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600",
+    "expiryNote": "PAO: 24M after opening",
+    "isAuthenticityVerified": true,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_cosm_02_ruby", "label": "Ruby Woo", "price": 2650.0, "stock": 5 },
+      { "id": "var_cosm_02_velvet", "label": "Velvet Teddy", "price": 2650.0, "stock": 4 }
+    ]
+  },
+  {
+    "id": "prod_cosm_03",
+    "name": "Rom&nd Juicy Lasting Tint",
+    "brand": "rom&nd",
+    "category": "Cosmetics",
+    "originCountry": "South Korea",
+    "price": 1150.0,
+    "stock": 16,
+    "description": "Glossy Korean lip tint that delivers vivid fruit-inspired color with a comfortable, long-lasting stain.",
+    "imageUrl": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600",
+    "expiryNote": "PAO: 12M after opening",
+    "isAuthenticityVerified": true,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_cosm_03_figfig", "label": "06 Figfig", "price": 1150.0, "stock": 9 },
+      { "id": "var_cosm_03_jujube", "label": "07 Jujube", "price": 1150.0, "stock": 7 }
+    ]
+  },
+  {
+    "id": "prod_cosm_04",
+    "name": "L'Oreal Paris Infallible 32H Fresh Wear Foundation",
+    "brand": "L'Oreal Paris",
+    "category": "Cosmetics",
+    "originCountry": "France",
+    "price": 2100.0,
+    "stock": 10,
+    "description": "Breathable medium-to-full coverage liquid foundation with SPF 25 and transfer-resistant wear.",
+    "imageUrl": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600",
+    "expiryNote": "PAO: 12M after opening",
+    "isAuthenticityVerified": false,
+    "isFeatured": false,
+    "variants": [
+      { "id": "var_cosm_04_125", "label": "125 Natural Rose", "price": 2100.0, "stock": 5 },
+      { "id": "var_cosm_04_140", "label": "140 Golden Beige", "price": 2100.0, "stock": 5 }
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "user": {
+    "id": "cust_demo_001",
+    "name": "Nadia Rahman",
+    "email": "demo@vmart.com",
+    "phone": "+880 1711-000123",
+    "addresses": [
+      {
+        "id": "addr_001",
+        "label": "Home",
+        "recipientName": "Nadia Rahman",
+        "phone": "+880 1711-000123",
+        "street": "House 14, Road 6, Dhanmondi",
+        "city": "Dhaka",
+        "postalCode": "1205",
+        "isDefault": true
+      },
+      {
+        "id": "addr_002",
+        "label": "Office",
+        "recipientName": "Nadia Rahman",
+        "phone": "+880 1711-000123",
+        "street": "Level 5, Gulshan Avenue",
+        "city": "Dhaka",
+        "postalCode": "1212",
+        "isDefault": false
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "ORD-2026-1001",
+      "createdAt": "2026-12-01T14:30:00Z",
+      "status": "Delivered",
+      "paymentMethod": "Cash on Delivery",
+      "subtotal": 3140.0,
+      "deliveryFee": 80.0,
+      "total": 3220.0,
+      "shippingAddress": {
+        "id": "addr_001",
+        "label": "Home",
+        "recipientName": "Nadia Rahman",
+        "phone": "+880 1711-000123",
+        "street": "House 14, Road 6, Dhanmondi",
+        "city": "Dhaka",
+        "postalCode": "1205",
+        "isDefault": true
+      },
+      "items": [
+        {
+          "productId": "prod_choc_01",
+          "productName": "Lindt Excellence 70% Cocoa Dark Chocolate",
+          "variantLabel": "200g Twin Pack",
+          "unitPrice": 1290.0,
+          "quantity": 1,
+          "lineTotal": 1290.0
+        },
+        {
+          "productId": "prod_skin_01",
+          "productName": "COSRX Advanced Snail 96 Mucin Power Essence",
+          "variantLabel": "100ml Bottle",
+          "unitPrice": 1850.0,
+          "quantity": 1,
+          "lineTotal": 1850.0
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-1002",
+      "createdAt": "2026-12-14T10:15:00Z",
+      "status": "Out for Delivery",
+      "paymentMethod": "Simulated Online Payment",
+      "subtotal": 2650.0,
+      "deliveryFee": 80.0,
+      "total": 2730.0,
+      "shippingAddress": {
+        "id": "addr_002",
+        "label": "Office",
+        "recipientName": "Nadia Rahman",
+        "phone": "+880 1711-000123",
+        "street": "Level 5, Gulshan Avenue",
+        "city": "Dhaka",
+        "postalCode": "1212",
+        "isDefault": false
+      },
+      "items": [
+        {
+          "productId": "prod_cosm_02",
+          "productName": "MAC Matte Lipstick",
+          "variantLabel": "Ruby Woo",
+          "unitPrice": 2650.0,
+          "quantity": 1,
+          "lineTotal": 2650.0
+        }
+      ]
+    }
+  ]
+}
