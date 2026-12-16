@@ -1,4 +1,4 @@
-package com.example.vmart;
+package com.vmart.app;
 
 import io.flutter.embedding.android.FlutterActivity;
 
