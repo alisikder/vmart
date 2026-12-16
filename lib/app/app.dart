@@ -5,6 +5,7 @@ import '../providers/cart_provider.dart';
 import '../providers/order_provider.dart';
 import '../providers/product_provider.dart';
 import '../providers/wishlist_provider.dart';
+import '../screens/main_shell.dart';
 import '../utils/app_constants.dart';
 
 class VMartApp extends StatelessWidget {
@@ -59,11 +60,7 @@ class VMartApp extends StatelessWidget {
             ),
           ),
         ),
-        home: const Scaffold(
-          body: Center(
-            child: Text('VMart — Loading Phase 3 UI...'),
-          ),
-        ),
+        home: const MainShell(),
       ),
     );
   }
