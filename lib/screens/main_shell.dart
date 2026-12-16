@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/cart_provider.dart';
 import '../utils/app_constants.dart';
+import 'cart_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
+import 'login_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -23,7 +25,24 @@ class _MainShellState extends State<MainShell> {
     'Profile',
   ];
 
-  void _onDestinationSelected(int index) {
+  Future<void> _onDestinationSelected(int index) async {
+    if (index == 3) {
+      final auth = context.read<AuthProvider>();
+      if (!auth.isLoggedIn) {
+        final loggedIn = await Navigator.of(context).push<bool>(
+          MaterialPageRoute(
+            builder: (_) => const LoginScreen(
+              reasonMessage:
+                  'Sign in with a demo account to view your profile, saved addresses, and orders.',
+            ),
+          ),
+        );
+        if (loggedIn != true || !mounted) {
+          return;
+        }
+      }
+    }
+
     setState(() {
       _selectedIndex = index;
     });
@@ -34,21 +53,12 @@ class _MainShellState extends State<MainShell> {
     final cartCount = context.select<CartProvider, int>(
       (c) => c.totalItemCount,
     );
-    final isLoggedIn = context.select<AuthProvider, bool>(
-      (a) => a.isLoggedIn,
-    );
 
     final pages = [
       const HomeScreen(),
       const ExploreScreen(),
-      const Center(child: Text('Cart screen coming in Phase 4')),
-      Center(
-        child: Text(
-          isLoggedIn
-              ? 'Profile screen coming in Phase 6'
-              : 'Guest auth gate coming in Phase 4',
-        ),
-      ),
+      CartScreen(onBrowsePressed: () => _onDestinationSelected(0)),
+      const Center(child: Text('Profile screen coming in Phase 6')),
     ];
 
     return Scaffold(
