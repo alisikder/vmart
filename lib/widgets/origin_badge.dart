@@ -38,14 +38,18 @@ class OriginBadge extends StatelessWidget {
                 color: theme.colorScheme.onSecondaryContainer,
               ),
               const SizedBox(width: 4),
-              Text(
-                originCountry,
-                style: (compact
-                        ? theme.textTheme.labelSmall
-                        : theme.textTheme.labelMedium)
-                    ?.copyWith(
-                  color: theme.colorScheme.onSecondaryContainer,
-                  fontWeight: FontWeight.w500,
+              Flexible(
+                child: Text(
+                  originCountry,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: (compact
+                          ? theme.textTheme.labelSmall
+                          : theme.textTheme.labelMedium)
+                      ?.copyWith(
+                    color: theme.colorScheme.onSecondaryContainer,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

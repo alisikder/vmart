@@ -34,7 +34,7 @@ class ProductCard extends StatelessWidget {
             Stack(
               children: [
                 AspectRatio(
-                  aspectRatio: 1.15,
+                  aspectRatio: 1.25,
                   child: ProductImage(
                     imageUrl: product.imageUrl,
                     width: double.infinity,
@@ -120,7 +120,7 @@ class ProductCard extends StatelessWidget {
                       originCountry: product.originCountry,
                       compact: true,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Text(
                       CurrencyFormatter.formatBdt(product.price),
                       style: theme.textTheme.titleSmall?.copyWith(
