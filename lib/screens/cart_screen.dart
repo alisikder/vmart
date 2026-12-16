@@ -6,6 +6,7 @@ import '../utils/currency_formatter.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/product_image.dart';
 import '../widgets/quantity_stepper.dart';
+import 'checkout_screen.dart';
 import 'login_screen.dart';
 
 class CartScreen extends StatelessWidget {
@@ -29,10 +30,9 @@ class CartScreen extends StatelessWidget {
       }
     }
 
-    // Phase 5 will replace this placeholder with CheckoutScreen.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Signed in! Checkout flow is coming in Phase 5.'),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const CheckoutScreen(),
       ),
     );
   }
