@@ -7,6 +7,7 @@ import 'cart_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
+import 'profile_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -58,7 +59,7 @@ class _MainShellState extends State<MainShell> {
       const HomeScreen(),
       const ExploreScreen(),
       CartScreen(onBrowsePressed: () => _onDestinationSelected(0)),
-      const Center(child: Text('Profile screen coming in Phase 6')),
+      ProfileScreen(onLoggedOut: () => _onDestinationSelected(0)),
     ];
 
     return Scaffold(
