@@ -50,7 +50,7 @@ void main() {
     const address = Address(
       id: 'addr_test',
       label: 'Home',
-      recipientName: 'Nadia Rahman',
+      recipientName: 'Nadim Rahman',
       phone: '+880 1711-000123',
       street: 'House 14, Road 6',
       city: 'Dhaka',

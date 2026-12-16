@@ -1,14 +1,14 @@
 {
   "user": {
     "id": "cust_demo_001",
-    "name": "Nadia Rahman",
+    "name": "Nadim Rahman",
     "email": "demo@vmart.com",
     "phone": "+880 1711-000123",
     "addresses": [
       {
         "id": "addr_001",
         "label": "Home",
-        "recipientName": "Nadia Rahman",
+        "recipientName": "Nadim Rahman",
         "phone": "+880 1711-000123",
         "street": "House 14, Road 6, Dhanmondi",
         "city": "Dhaka",
@@ -18,7 +18,7 @@
       {
         "id": "addr_002",
         "label": "Office",
-        "recipientName": "Nadia Rahman",
+        "recipientName": "Nadim Rahman",
         "phone": "+880 1711-000123",
         "street": "Level 5, Gulshan Avenue",
         "city": "Dhaka",
@@ -39,7 +39,7 @@
       "shippingAddress": {
         "id": "addr_001",
         "label": "Home",
-        "recipientName": "Nadia Rahman",
+        "recipientName": "Nadim Rahman",
         "phone": "+880 1711-000123",
         "street": "House 14, Road 6, Dhanmondi",
         "city": "Dhaka",
@@ -76,7 +76,7 @@
       "shippingAddress": {
         "id": "addr_002",
         "label": "Office",
-        "recipientName": "Nadia Rahman",
+        "recipientName": "Nadim Rahman",
         "phone": "+880 1711-000123",
         "street": "Level 5, Gulshan Avenue",
         "city": "Dhaka",
