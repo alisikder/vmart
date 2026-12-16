@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Displays origin country and only marks verified authenticity when explicitly set.
+/// Displays origin country pill and only marks verified authenticity when explicitly set.
 class OriginBadge extends StatelessWidget {
   final String originCountry;
   final bool isAuthenticityVerified;
@@ -22,12 +22,12 @@ class OriginBadge extends StatelessWidget {
       children: [
         Container(
           padding: EdgeInsets.symmetric(
-            horizontal: compact ? 6 : 8,
-            vertical: compact ? 2 : 4,
+            horizontal: compact ? 8 : 10,
+            vertical: compact ? 3 : 5,
           ),
           decoration: BoxDecoration(
-            color: theme.colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(6),
+            color: theme.colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(9999),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -35,7 +35,7 @@ class OriginBadge extends StatelessWidget {
               Icon(
                 Icons.public,
                 size: compact ? 12 : 14,
-                color: theme.colorScheme.onSecondaryContainer,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 4),
               Flexible(
@@ -45,10 +45,11 @@ class OriginBadge extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: (compact
                           ? theme.textTheme.labelSmall
-                          : theme.textTheme.labelMedium)
+                          : theme.textTheme.bodySmall)
                       ?.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
-                    fontWeight: FontWeight.w500,
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.1,
                   ),
                 ),
               ),
@@ -57,25 +58,25 @@ class OriginBadge extends StatelessWidget {
         ),
         if (!compact && isAuthenticityVerified)
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: Colors.green.shade50,
-              border: Border.all(color: Colors.green.shade300),
-              borderRadius: BorderRadius.circular(6),
+              color: theme.colorScheme.surfaceContainerLowest
+                  .withValues(alpha: 0.94),
+              borderRadius: BorderRadius.circular(9999),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.verified_outlined,
+                  Icons.verified,
                   size: 14,
-                  color: Colors.green.shade800,
+                  color: theme.colorScheme.tertiary,
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  'Authenticity Verified',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: Colors.green.shade800,
+                  'Verified import',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.tertiary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

@@ -36,6 +36,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setModalState) {
@@ -49,10 +53,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Filter Products',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                        'Filter Imports',
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
                       TextButton(
                         onPressed: () {
@@ -68,21 +70,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 12),
                   Text(
                     'Origin Country',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: origins.map((origin) {
-                      return ChoiceChip(
-                        label: Text(origin),
-                        selected: tempOrigin == origin,
-                        onSelected: (_) {
-                          setModalState(() => tempOrigin = origin);
-                        },
+                      return CategoryChip(
+                        label: origin,
+                        isSelected: tempOrigin == origin,
+                        onTap: () => setModalState(() => tempOrigin = origin),
                       );
                     }).toList(),
                   ),
@@ -92,13 +90,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     children: [
                       Text(
                         'Max Price',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style: Theme.of(context).textTheme.titleSmall,
                       ),
                       Text(
                         CurrencyFormatter.formatBdt(tempMaxPrice),
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
                               fontWeight: FontWeight.bold,
                             ),
                       ),
@@ -150,6 +147,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final productProvider = context.watch<ProductProvider>();
 
     if (productProvider.isLoading && productProvider.products.isEmpty) {
@@ -184,15 +182,49 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                'Explore',
+                style: theme.textTheme.headlineLarge,
+              ),
+              Text(
+                '${filtered.length} products',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
           child: Row(
             children: [
               Expanded(
                 child: TextField(
                   controller: _searchController,
                   decoration: InputDecoration(
-                    hintText: 'Search brand, product, or origin...',
+                    hintText: 'Search brand, product, or origin',
+                    fillColor: theme.colorScheme.surfaceContainerLowest,
                     prefixIcon: const Icon(Icons.search),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9999),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9999),
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9999),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.primary,
+                        width: 1.5,
+                      ),
+                    ),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
                             icon: const Icon(Icons.clear),
@@ -207,10 +239,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              IconButton.filledTonal(
-                icon: const Icon(Icons.tune),
-                tooltip: 'Filters',
-                onPressed: () => _openFilterSheet(origins, highestPrice),
+              Material(
+                color: theme.colorScheme.surfaceContainerLowest,
+                shape: const CircleBorder(),
+                child: IconButton(
+                  icon: const Icon(Icons.tune),
+                  tooltip: 'Filters',
+                  onPressed: () => _openFilterSheet(origins, highestPrice),
+                ),
               ),
             ],
           ),
@@ -259,9 +295,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           child: filtered.isEmpty
               ? EmptyState(
                   icon: Icons.search_off,
-                  title: 'No matching products',
+                  title: 'No matching imports',
                   subtitle: 'Try adjusting your search or filter criteria.',
-                  actionLabel: hasActiveFilters ? 'Clear Filters' : null,
+                  actionLabel: hasActiveFilters ? 'Show all imports' : null,
                   onAction: hasActiveFilters ? _clearAllFilters : null,
                 )
               : GridView.builder(
@@ -270,7 +306,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     crossAxisCount: 2,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    childAspectRatio: 0.60,
+                    childAspectRatio: 0.62,
                   ),
                   itemCount: filtered.length,
                   itemBuilder: (context, index) {

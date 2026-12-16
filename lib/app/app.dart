@@ -7,6 +7,7 @@ import '../providers/product_provider.dart';
 import '../providers/wishlist_provider.dart';
 import '../screens/main_shell.dart';
 import '../utils/app_constants.dart';
+import 'theme.dart';
 
 class VMartApp extends StatelessWidget {
   const VMartApp({super.key});
@@ -39,32 +40,7 @@ class VMartApp extends StatelessWidget {
       child: MaterialApp(
         title: AppConstants.appName,
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF5D3A1A),
-            brightness: Brightness.light,
-          ),
-          appBarTheme: const AppBarTheme(
-            centerTitle: false,
-            elevation: 0,
-          ),
-          cardTheme: CardThemeData(
-            elevation: 1,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-          inputDecorationTheme: InputDecorationTheme(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 12,
-            ),
-          ),
-        ),
+        theme: VMartTheme.lightTheme,
         home: const MainShell(),
       ),
     );

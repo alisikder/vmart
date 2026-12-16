@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../app/theme.dart';
 import '../providers/auth_provider.dart';
 import '../providers/cart_provider.dart';
 import '../utils/app_constants.dart';
@@ -8,6 +9,7 @@ import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
 import 'profile_screen.dart';
+import 'wishlist_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -18,13 +20,6 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
-
-  static const List<String> _titles = [
-    AppConstants.appName,
-    'Explore',
-    'Your Cart',
-    'Profile',
-  ];
 
   Future<void> _onDestinationSelected(int index) async {
     if (index == 3) {
@@ -51,12 +46,13 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final cartCount = context.select<CartProvider, int>(
       (c) => c.totalItemCount,
     );
 
     final pages = [
-      const HomeScreen(),
+      HomeScreen(onViewBag: () => _onDestinationSelected(2)),
       const ExploreScreen(),
       CartScreen(onBrowsePressed: () => _onDestinationSelected(0)),
       ProfileScreen(onLoggedOut: () => _onDestinationSelected(0)),
@@ -64,7 +60,43 @@ class _MainShellState extends State<MainShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[_selectedIndex]),
+        title: Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Text(
+              AppConstants.appName,
+              style: VMartTheme.displayStyle(context, fontSize: 24),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              'Imported Atelier',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Material(
+              color: theme.colorScheme.surfaceContainerLowest,
+              shape: const CircleBorder(),
+              child: IconButton(
+                icon: const Icon(Icons.favorite_outline, size: 20),
+                tooltip: 'Saved wishlist',
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const WishlistScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
       body: IndexedStack(
         index: _selectedIndex,
@@ -87,13 +119,17 @@ class _MainShellState extends State<MainShell> {
           NavigationDestination(
             icon: Badge(
               isLabelVisible: cartCount > 0,
+              backgroundColor: theme.colorScheme.primary,
+              textColor: theme.colorScheme.onPrimary,
               label: Text('$cartCount'),
-              child: const Icon(Icons.shopping_cart_outlined),
+              child: const Icon(Icons.shopping_bag_outlined),
             ),
             selectedIcon: Badge(
               isLabelVisible: cartCount > 0,
+              backgroundColor: theme.colorScheme.primary,
+              textColor: theme.colorScheme.onPrimary,
               label: Text('$cartCount'),
-              child: const Icon(Icons.shopping_cart),
+              child: const Icon(Icons.shopping_bag),
             ),
             label: 'Cart',
           ),

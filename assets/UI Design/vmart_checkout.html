@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VMart — Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F27291',
+        'light-primary': '#A53655',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F27291',
+        'light-on-primary-container': '#6A042B',
+        'light-secondary': '#805256',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC2C6',
+        'light-on-secondary-container': '#7B4D51',
+        'light-tertiary': '#006E2E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#42B05E',
+        'light-on-tertiary-container': '#003C16',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#2E1417',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#FECED1',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FFE9E9',
+        'light-surface-container-high': '#FFE1E2',
+        'light-surface-container-highest': '#FFDADC',
+        'light-on-surface': '#2E1417',
+        'light-surface-variant': '#F9DBDF',
+        'light-on-surface-variant': '#564245',
+        'light-outline': '#897175',
+        'light-outline-variant': '#DCC0C3',
+        'light-inverse-surface': '#46282B',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB1C0',
+        'dark-primary': '#FFB1C0',
+        'dark-on-primary': '#660029',
+        'dark-primary-container': '#F27291',
+        'dark-on-primary-container': '#6A042B',
+        'dark-secondary': '#F3B7BB',
+        'dark-on-secondary': '#4B2529',
+        'dark-secondary-container': '#683D41',
+        'dark-on-secondary-container': '#E4A9AE',
+        'dark-tertiary': '#70DD85',
+        'dark-on-tertiary': '#003915',
+        'dark-tertiary-container': '#42B05E',
+        'dark-on-tertiary-container': '#003C16',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#240C0F',
+        'dark-on-background': '#FFDADC',
+        'dark-surface': '#240C0F',
+        'dark-surface-dim': '#240C0F',
+        'dark-surface-bright': '#503134',
+        'dark-surface-container-lowest': '#1E070A',
+        'dark-surface-container-low': '#2E1417',
+        'dark-surface-container': '#32181B',
+        'dark-surface-container-high': '#3E2225',
+        'dark-surface-container-highest': '#4B2C2F',
+        'dark-on-surface': '#FFDADC',
+        'dark-surface-variant': '#564245',
+        'dark-on-surface-variant': '#DCC0C3',
+        'dark-outline': '#A48A8E',
+        'dark-outline-variant': '#564245',
+        'dark-inverse-surface': '#FFDADC',
+        'dark-inverse-on-surface': '#46282B',
+        'dark-inverse-primary': '#A53655',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Checkout</h1>
+      <span class="w-10" aria-hidden="true"></span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Delivery Address Selection -->
+      <section aria-label="Delivery address" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Delivery address</h2>
+          <button type="button" onclick="toggleAddressForm()" class="font-body text-body-sm text-light-primary hover:underline">
+            <span data-design-text-token="body-sm">+ Add new</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" aria-pressed="true" onclick="selectAddress(this)" class="addr-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-start gap-gutter-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5" aria-hidden="true">home</span>
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Home · Maya Rahman</span>
+                <span class="rounded-full bg-light-surface-container text-light-primary px-gutter-sm py-0.5 font-body text-body-sm" data-design-text-token="body-sm">Default</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">House 14, Road 6, Dhanmondi, Dhaka 1205</span>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" onclick="selectAddress(this)" class="addr-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-transparent p-gutter-md flex items-start gap-gutter-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mt-0.5" aria-hidden="true">work</span>
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Office · Banani</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Level 5, Kemal Ataturk Ave, Banani, Dhaka</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Inline New Address Form (Progressive Disclosure) -->
+        <div id="new-address-form" hidden class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+          <input type="text" placeholder="Label (e.g., Gulshan Flat)" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant/60 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+          <input type="text" placeholder="Street address, area, Dhaka" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant/60 px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+          <button type="button" onclick="toggleAddressForm()" class="self-end rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-lg py-2 font-body text-body-sm">
+            <span data-design-text-token="body-sm">Save demo address</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bag Summary -->
+      <section aria-label="Items in order" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order items</h2>
+        <div class="rounded-md bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9A6S8inQT4o2Nm983oPeldyKJ9M5LUimZv01LhFkYpLiBfn5AsGd0jrQ0SkbIxsb8oz6CcY0ZmZFogBxLELZ__vXXG2pf3nE_hbQxKCWq49ysPCXBjIRddSrKKYX12Iix7O3E8h_ygraXxHWkRoUE4PCkTydyIxPm20W2t3DwTvm1rPOEPS9XHxgTJvXXTDdQHZpGD0CSJt0S273dEc-NwQFl5-eUoyhqwljd9PsNHleFsdvrtFOJdQ" alt="Lindt Excellence 70% Dark" class="w-12 h-12 rounded object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Lindt Excellence 70% Dark</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">100g Bar · Qty 1</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md tabular-nums text-light-on-surface shrink-0" data-design-text-token="mono-md">৳680</span>
+          </div>
+          <div class="border-t border-light-outline-variant/40 pt-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk9sMdlkyhvR6clASRh_3DbO2Vg1SsfLCu22AXZGSnnv53Fq5sHpyy3AchSx7Uj98tLX9HxJqtp5qD5_jV1cFyvY1W23TWj1Q_Pdyd7jZ0nHx441Vx-Ylj1qke3wi5saJbVaVUTK-CSd36Jz91BmL2fCmxhLAfdcwabO-6EsArqbnXCQkpUTotSm_-rujkcPa8NUEGnrgte4u3S7ikVgn-3zwxJJMOO5kWRSHmOzL8cOi7Pjap-ysuj9U" alt="COSRX Snail 96 Essence" class="w-12 h-12 rounded object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">COSRX Snail 96 Essence</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">100ml Bottle · Qty 1</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md tabular-nums text-light-on-surface shrink-0" data-design-text-token="mono-md">৳1,650</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Method -->
+      <section aria-label="Payment method" class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Payment method</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-method="cod" aria-pressed="true" onclick="selectPayment(this)" class="pay-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-center gap-gutter-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">payments</span>
+            <div class="flex-1 flex flex-col">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Cash on Delivery</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pay when your demo order arrives</span>
+            </div>
+          </button>
+
+          <button type="button" data-method="online" aria-pressed="false" onclick="selectPayment(this)" class="pay-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-transparent p-gutter-md flex items-center gap-gutter-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">credit_card</span>
+            <div class="flex-1 flex flex-col">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Online Payment (Demo)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Simulated gateway · No card details collected</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Totals & Place Order CTA -->
+      <section aria-label="Order total" class="rounded-md bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">৳2,330</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Standard Dhaka delivery</span>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">৳80</span>
+        </div>
+        <div class="border-t border-light-outline-variant/60 pt-gutter-md flex items-center justify-between">
+          <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Total</span>
+          <span class="font-mono text-headline-md tabular-nums text-light-primary" data-design-text-token="headline-md">৳2,410</span>
+        </div>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-body text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-95">
+          <span id="checkout-cta-label" class="tabular-nums" data-design-text-token="label-lg">Place demo order · ৳2,410</span>
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    function selectAddress(btn) {
+      document.querySelectorAll('.addr-card').forEach((c) => {
+        c.setAttribute('aria-pressed', 'false');
+        c.className = 'addr-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-transparent p-gutter-md flex items-start gap-gutter-md transition-colors';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'addr-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-start gap-gutter-md transition-colors';
+    }
+
+    function selectPayment(btn) {
+      document.querySelectorAll('.pay-card').forEach((c) => {
+        c.setAttribute('aria-pressed', 'false');
+        c.className = 'pay-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-transparent p-gutter-md flex items-center gap-gutter-md transition-colors';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'pay-card w-full text-left rounded-md bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-center gap-gutter-md transition-colors';
+      document.getElementById('checkout-cta-label').textContent = btn.dataset.method === 'online'
+        ? 'Continue to demo payment · ৳2,410'
+        : 'Place demo order · ৳2,410';
+    }
+
+    function toggleAddressForm() {
+      const form = document.getElementById('new-address-form');
+      form.hidden = !form.hidden;
+    }
+  </script>
+
+
+</body></html>

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import '../app/theme.dart';
 import '../models/order.dart';
+import '../utils/app_constants.dart';
 import '../utils/currency_formatter.dart';
+import 'order_detail_screen.dart';
 
 class OrderConfirmationScreen extends StatelessWidget {
   final Order order;
@@ -10,92 +13,101 @@ class OrderConfirmationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final firstName = order.shippingAddress.recipientName.split(' ').first;
+    final totalItems = order.items.fold<int>(0, (s, i) => s + i.quantity);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Order Confirmed'),
         automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: Text(
+          AppConstants.appName,
+          style: VMartTheme.displayStyle(context, fontSize: 24),
+        ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
           Center(
-            child: CircleAvatar(
-              radius: 36,
-              backgroundColor: Colors.green.shade50,
+            child: Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.tertiary.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
               child: Icon(
                 Icons.check_circle,
                 size: 48,
-                color: Colors.green.shade700,
+                color: theme.colorScheme.tertiary,
               ),
             ),
           ),
           const SizedBox(height: 16),
           Text(
-            'Demo Order Placed!',
+            'Demo order placed',
             textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
+            style: theme.textTheme.displayLarge,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Thank you, $firstName',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            'Reference: ${order.id}',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleSmall?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.w600,
+          const SizedBox(height: 10),
+          Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(9999),
+              ),
+              child: Text(
+                'Order ref ${order.id}',
+                style: VMartTheme.monoStyle(
+                  context,
+                  fontSize: 12,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 20),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Delivery Address',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '$totalItems imported item(s)',
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainerHigh,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                        child: Text(
+                          order.status.label,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '${order.shippingAddress.label} — ${order.shippingAddress.recipientName}',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(order.shippingAddress.formattedAddress),
-                  Text(order.shippingAddress.phone),
-                  const Divider(height: 20),
-                  Text(
-                    'Payment: ${order.paymentMethod}',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  Text(
-                    'Status: ${order.status.label} (Demo)',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Order Summary',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   ...order.items.map(
                     (item) => Padding(
                       padding: const EdgeInsets.only(bottom: 8),
@@ -105,51 +117,97 @@ class OrderConfirmationScreen extends StatelessWidget {
                           Expanded(
                             child: Text(
                               item.variantLabel != null
-                                  ? '${item.quantity}x ${item.productName} (${item.variantLabel})'
-                                  : '${item.quantity}x ${item.productName}',
+                                  ? '${item.quantity}× ${item.productName} (${item.variantLabel})'
+                                  : '${item.quantity}× ${item.productName}',
                               style: theme.textTheme.bodySmall,
                             ),
                           ),
                           const SizedBox(width: 8),
                           Text(
                             CurrencyFormatter.formatBdt(item.lineTotal),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: VMartTheme.monoStyle(context, fontSize: 13),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const Divider(height: 16),
+                  const Divider(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Total',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        'Total (${order.paymentMethod})',
+                        style: theme.textTheme.titleSmall,
                       ),
                       Text(
                         CurrencyFormatter.formatBdt(order.total),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: theme.colorScheme.primary,
+                        style: VMartTheme.monoStyle(
+                          context,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.location_on_outlined,
+                          size: 18,
+                          color: theme.colorScheme.primary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${order.shippingAddress.label} · ${order.shippingAddress.recipientName}',
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              Text(
+                                order.shippingAddress.formattedAddress,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 22),
           FilledButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => OrderDetailScreen(order: order),
+                ),
+              );
+            },
+            child: const Text('View order details'),
+          ),
+          const SizedBox(height: 10),
+          FilledButton.tonal(
             onPressed: () {
               Navigator.of(context).popUntil((route) => route.isFirst);
             },
-            child: const Text('Back to Shop'),
+            style: FilledButton.styleFrom(
+              backgroundColor: theme.colorScheme.surfaceContainerHigh,
+              foregroundColor: theme.colorScheme.onSurface,
+            ),
+            child: const Text('Continue shopping'),
           ),
         ],
       ),

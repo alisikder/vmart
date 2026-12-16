@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../app/theme.dart';
 import '../models/address.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/empty_state.dart';
@@ -30,7 +31,7 @@ class AddressBookScreen extends StatelessWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: Text(existing == null ? 'Add Address' : 'Edit Address'),
+          title: Text(existing == null ? 'Add new address' : 'Edit address'),
           content: SingleChildScrollView(
             child: Form(
               key: formKey,
@@ -141,77 +142,129 @@ class AddressBookScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Saved Addresses'),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showAddressForm(context),
-        icon: const Icon(Icons.add),
-        label: const Text('Add Address'),
-      ),
-      body: addresses.isEmpty
-          ? const EmptyState(
-              icon: Icons.location_off_outlined,
-              title: 'No saved addresses',
-              subtitle: 'Tap "Add Address" to save a delivery address.',
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+        children: [
+          if (addresses.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 32),
+              child: EmptyState(
+                icon: Icons.location_off_outlined,
+                title: 'No saved addresses',
+                subtitle: 'Tap "Add new address" below to save one.',
+              ),
             )
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-              itemCount: addresses.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final addr = addresses[index];
-                return Card(
+          else
+            ...addresses.map((addr) {
+              final isDefault = addr.isDefault;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Material(
+                  color: theme.colorScheme.surfaceContainerLowest,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: isDefault
+                        ? BorderSide(
+                            color: theme.colorScheme.primary,
+                            width: 2,
+                          )
+                        : BorderSide.none,
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            Text(
-                              addr.label,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
+                            Icon(
+                              addr.label.toLowerCase().contains('office') ||
+                                      addr.label.toLowerCase().contains('work')
+                                  ? Icons.work_outline
+                                  : Icons.home_outlined,
+                              size: 20,
+                              color: theme.colorScheme.primary,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${addr.label} · ${addr.recipientName}',
+                                style: theme.textTheme.titleSmall,
                               ),
                             ),
-                            if (addr.isDefault) ...[
-                              const SizedBox(width: 8),
-                              Chip(
-                                label: const Text('Default'),
-                                visualDensity: VisualDensity.compact,
-                                backgroundColor:
-                                    theme.colorScheme.primaryContainer,
+                            if (isDefault)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(9999),
+                                ),
+                                child: Text(
+                                  'Default',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                ),
                               ),
-                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          addr.formattedAddress,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          addr.phone,
+                          style: VMartTheme.monoStyle(
+                            context,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            if (!isDefault)
+                              TextButton(
+                                onPressed: () =>
+                                    auth.setDefaultAddress(addr.id),
+                                child: const Text('Set default'),
+                              ),
                             const Spacer(),
                             IconButton(
-                              icon: const Icon(Icons.edit_outlined, size: 20),
+                              icon: const Icon(Icons.edit_outlined, size: 18),
                               tooltip: 'Edit address',
                               onPressed: () =>
                                   _showAddressForm(context, existing: addr),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.delete_outline, size: 20),
+                              icon: const Icon(Icons.delete_outline, size: 18),
                               tooltip: 'Remove address',
                               onPressed: () => auth.removeAddress(addr.id),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 4),
-                        Text(addr.recipientName),
-                        Text(addr.formattedAddress),
-                        Text(addr.phone),
-                        if (!addr.isDefault) ...[
-                          const SizedBox(height: 8),
-                          TextButton(
-                            onPressed: () => auth.setDefaultAddress(addr.id),
-                            child: const Text('Set as Default'),
-                          ),
-                        ],
                       ],
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            }),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: () => _showAddressForm(context),
+            icon: const Icon(Icons.add_location_alt_outlined),
+            label: const Text('Add new address'),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VMart — Order Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F27291',
+        'light-primary': '#A53655',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F27291',
+        'light-on-primary-container': '#6A042B',
+        'light-secondary': '#805256',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC2C6',
+        'light-on-secondary-container': '#7B4D51',
+        'light-tertiary': '#006E2E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#42B05E',
+        'light-on-tertiary-container': '#003C16',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#2E1417',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#FECED1',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FFE9E9',
+        'light-surface-container-high': '#FFE1E2',
+        'light-surface-container-highest': '#FFDADC',
+        'light-on-surface': '#2E1417',
+        'light-surface-variant': '#F9DBDF',
+        'light-on-surface-variant': '#564245',
+        'light-outline': '#897175',
+        'light-outline-variant': '#DCC0C3',
+        'light-inverse-surface': '#46282B',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB1C0',
+        'dark-primary': '#FFB1C0',
+        'dark-on-primary': '#660029',
+        'dark-primary-container': '#F27291',
+        'dark-on-primary-container': '#6A042B',
+        'dark-secondary': '#F3B7BB',
+        'dark-on-secondary': '#4B2529',
+        'dark-secondary-container': '#683D41',
+        'dark-on-secondary-container': '#E4A9AE',
+        'dark-tertiary': '#70DD85',
+        'dark-on-tertiary': '#003915',
+        'dark-tertiary-container': '#42B05E',
+        'dark-on-tertiary-container': '#003C16',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#240C0F',
+        'dark-on-background': '#FFDADC',
+        'dark-surface': '#240C0F',
+        'dark-surface-dim': '#240C0F',
+        'dark-surface-bright': '#503134',
+        'dark-surface-container-lowest': '#1E070A',
+        'dark-surface-container-low': '#2E1417',
+        'dark-surface-container': '#32181B',
+        'dark-surface-container-high': '#3E2225',
+        'dark-surface-container-highest': '#4B2C2F',
+        'dark-on-surface': '#FFDADC',
+        'dark-surface-variant': '#564245',
+        'dark-on-surface-variant': '#DCC0C3',
+        'dark-outline': '#A48A8E',
+        'dark-outline-variant': '#564245',
+        'dark-inverse-surface': '#FFDADC',
+        'dark-inverse-on-surface': '#46282B',
+        'dark-inverse-primary': '#A53655',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to orders" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Detail</h1>
+      <span class="w-10" aria-hidden="true"></span>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Order Reference Header -->
+      <section class="rounded-md bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-title-md tabular-nums text-light-on-surface" data-design-text-token="title-md">ORD-DEMO-7910</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Placed 12 Dec 2026 · Cash on Delivery</span>
+        </div>
+        <span class="rounded-full bg-light-surface-container text-light-on-surface px-gutter-md py-1 font-body text-body-sm" data-design-text-token="body-sm">Out for Delivery</span>
+      </section>
+
+      <!-- 4-Step Static Demo Status Stepper -->
+      <section aria-label="Order status timeline" class="rounded-md bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Demo status</h2>
+
+        <ol class="flex flex-col gap-gutter-md">
+          <li class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Placed</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Demo order recorded</span>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Confirmed</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Packed in temperature-safe wrap</span>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-body text-label-lg text-light-primary" data-design-text-token="label-lg">Out for Delivery</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Static demo courier stage</span>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">home</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Delivered</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pending</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Itemized Products -->
+      <section aria-label="Order items" class="rounded-md bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Items</h2>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5RNIdxnGmsnvmH6SPak3KGDl-n_Phr4SyYJh-567XECZYwNUjYqHQQrrlMbkMRItgHXwf1G1qm9wyGgHA_nCN1Be6Uk0YSYXIUXMTx2ltggrawrTBoEj9TWt6mV45KL_A1FUH2by7VHIb3R7RtcJAlUdYrVfhXx6hExHvKtt6g_BE5mYLm33xRdZvlkyoYGbM9-Zi7N0rH-Nqixg0SwhJaq_fCDgVsMA9dAIk0I00LusapjU8dbWVpBpvZ28" alt="Ferrero Hazelnut Praline Box" class="w-12 h-12 rounded object-cover">
+            <div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Ferrero Hazelnut Praline Box</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">200g · Qty 1</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">৳1,450</span>
+        </div>
+
+        <div class="border-t border-light-outline-variant/40 pt-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3RsLpj6A-dykhfN0mOlwV4QeBVZZFh9gu3Yn7CSnnKzCuF3icwYrb0DkokfQckqEuQ7gQJJGZw2mqL0N3uh6NiqcUHnB30r35pAA170ZCfADqHCIzPOPkKwJmngS5jb7Eh6rTqMjwUxjHqGVNw7ByAAA3NvIR-JWZj5y7XsmlGoarvPGhA_s8bE_u-AGYjLE7-HjxqpN1wcPXJGLPkrfS0Jun2R1K6p1sZB6VycuLeXp70j2dIW2HssTyf-M" alt="Guylian Belgian Sea Shells" class="w-12 h-12 rounded object-cover">
+            <div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Guylian Belgian Sea Shells</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">250g · Qty 1</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">৳1,290</span>
+        </div>
+
+        <div class="border-t border-light-outline-variant/40 pt-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Delivery fee</span>
+            <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">৳80</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Total</span>
+            <span class="font-mono text-headline-md tabular-nums text-light-primary" data-design-text-token="headline-md">৳2,820</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>
